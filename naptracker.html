@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Little Gunner | Nap Tracker</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="index.html" class="brand">🐾 Little Gunner</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="naptracker.html">Nap Tracker</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-intro with-treat">
+      <div>
+        <h1>Nap Tracker</h1>
+        <p>Spotted Gunner snoozing? Log it below.</p>
+      </div>
+      <div class="treat-spot">
+        <button type="button" class="treat" aria-label="Give Gunner a treat">
+          <span class="bone" aria-hidden="true"><span class="knob k1"></span><span class="knob k2"></span><span class="knob k3"></span><span class="knob k4"></span></span>
+        </button>
+        <p class="treat-msg" aria-live="polite">A post-nap snack?</p>
+      </div>
+    </section>
+
+    <section class="card-panel" aria-labelledby="nap-form-heading">
+      <h2 id="nap-form-heading">Log a Nap</h2>
+      <form id="nap-form" class="form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nap-time">Time</label>
+            <input type="time" id="nap-time" name="time" required>
+          </div>
+          <div class="form-group">
+            <label for="nap-location">Location</label>
+            <select id="nap-location" name="location" required>
+              <option value="">Choose a spot…</option>
+              <option value="Couch">Couch</option>
+              <option value="Bed">Bed</option>
+              <option value="Sunbeam">Sunbeam</option>
+              <option value="Blanket Pile">Blanket Pile</option>
+              <option value="Lap">Someone's Lap</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="nap-notes">Notes <span class="optional">(optional)</span></label>
+          <input type="text" id="nap-notes" name="notes" maxlength="80" placeholder="e.g. Snoring loudly, curled in a ball">
+        </div>
+        <p class="form-error" id="nap-form-error" role="alert"></p>
+        <button type="submit" class="btn">Add Nap</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="nap-list-heading">
+      <div class="list-header">
+        <h2 id="nap-list-heading">Nap Log</h2>
+        <button type="button" class="btn btn-ghost" id="clear-naps">Clear All</button>
+      </div>
+
+      <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter naps by location">
+        <button type="button" class="filter-btn active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="Couch">Couch</button>
+        <button type="button" class="filter-btn" data-filter="Bed">Bed</button>
+        <button type="button" class="filter-btn" data-filter="Sunbeam">Sunbeam</button>
+        <button type="button" class="filter-btn" data-filter="Blanket Pile">Blanket Pile</button>
+        <button type="button" class="filter-btn" data-filter="Lap">Lap</button>
+        <button type="button" class="filter-btn" data-filter="Other">Other</button>
+      </div>
+
+      <div class="nap-grid" id="nap-grid" aria-live="polite"></div>
+      <p class="empty-state" id="empty-state">No naps logged here yet. Gunner must be awake… for now.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Little Gunner Tracking HQ</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

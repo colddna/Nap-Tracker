@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Little Gunner | Home</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="index.html" class="brand">🐾 Little Gunner</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="naptracker.html">Nap Tracker</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">The official tracking site of</p>
+      <h1>Little Gunner</h1>
+      <p class="typing-line">
+        <span id="typed-text" data-text="Six pounds of attitude. Professional napper. Guardian of the couch."></span><span class="cursor" aria-hidden="true">|</span>
+      </p>
+      <a href="naptracker.html" class="btn">Log a Nap</a>
+
+      <div class="treat-spot">
+        <button type="button" class="treat" aria-label="Give Gunner a treat">
+          <span class="bone" aria-hidden="true"><span class="knob k1"></span><span class="knob k2"></span><span class="knob k3"></span><span class="knob k4"></span></span>
+        </button>
+        <p class="treat-msg" aria-live="polite">Click the treat to feed Gunner!</p>
+      </div>
+    </section>
+
+    <section class="bio card-panel" aria-labelledby="bio-heading">
+      <h2 id="bio-heading">About Gunner</h2>
+      <div class="bio-grid">
+        <div class="bio-avatar" aria-hidden="true">🐕</div>
+        <div class="bio-text">
+          <p>
+            Little Gunner is the family chihuahua and the undisputed ruler of the household.
+            He weighs about as much as a bag of flour but carries himself like a German shepherd.
+            His days are split between barking at the mail carrier, supervising snack time,
+            and — most importantly — napping in every warm spot he can find.
+          </p>
+          <p>
+            This site keeps track of his many, many naps so the family can finally answer
+            the question: "Where is Gunner sleeping <em>now</em>?"
+          </p>
+        </div>
+      </div>
+
+      <ul class="fact-list">
+        <li><span class="fact-label">Breed</span><span class="fact-value">Chihuahua</span></li>
+        <li><span class="fact-label">Weight</span><span class="fact-value">6 lbs</span></li>
+        <li><span class="fact-label">Favorite Spot</span><span class="fact-value">Sunbeam by the window</span></li>
+        <li><span class="fact-label">Nemesis</span><span class="fact-value">The mail carrier</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Little Gunner Tracking HQ</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
