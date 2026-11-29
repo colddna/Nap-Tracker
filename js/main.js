@@ -18,19 +18,38 @@ document.addEventListener("DOMContentLoaded", () => {
 // Each refresh shows a random code from this list (no repeats until all 30 show).
 // Titles are kept here too: http.dog sends no CORS header, so browsers may
 // block fetch() from reading its JSON — the page still works if that happens.
+// Each entry: [code, title, alt text describing that code's photo]
 const STATUS_CODES = [
-  [100, "Continue"], [101, "Switching Protocols"],
-  [200, "OK"], [201, "Created"], [202, "Accepted"], [204, "No Content"],
-  [206, "Partial Content"],
-  [301, "Moved Permanently"], [302, "Found"], [304, "Not Modified"],
-  [307, "Temporary Redirect"], [308, "Permanent Redirect"],
-  [400, "Bad Request"], [401, "Unauthorized"], [402, "Payment Required"],
-  [403, "Forbidden"], [404, "Not Found"], [405, "Method Not Allowed"],
-  [408, "Request Timeout"], [409, "Conflict"], [410, "Gone"],
-  [418, "I'm a teapot"], [422, "Unprocessable Entity"],
-  [429, "Too Many Requests"], [451, "Unavailable For Legal Reasons"],
-  [500, "Internal Server Error"], [501, "Not Implemented"],
-  [502, "Bad Gateway"], [503, "Service Unavailable"], [504, "Gateway Timeout"],
+  [100, "Continue", "A tricolor border collie sits in an autumn park holding a blue ball toy on a rope in its mouth."],
+  [101, "Switching Protocols", "A dachshund in a hot dog costume, topped with red felt ketchup, looks up at a string of sausages on a sidewalk."],
+  [200, "OK", "A smiling yellow Labrador puppy with its tongue out, against a blurry green background."],
+  [201, "Created", "Three newborn husky puppies, one black and white and two cream, asleep side by side on a beige blanket."],
+  [202, "Accepted", "A ginger cat snuggles against a sleeping German shepherd, both lying on a white floor."],
+  [204, "No Content", "A yellow Labrador in a kitchen holds an empty steel food bowl in its mouth."],
+  [206, "Partial Content", "A thin tan dog with large upright ears stands on a tiled walkway in front of a market stall."],
+  [301, "Moved Permanently", "A golden dog lies stretched out on a sandy beach, panting happily, with the sea and hills behind it."],
+  [302, "Found", "A tan dog with a chain collar carries a plastic pack of hot dogs in its mouth on a grassy lawn."],
+  [304, "Not Modified", "Two fluffy brown dogs lie tangled together on dusty ground, one resting its head on the other."],
+  [307, "Temporary Redirect", "A brindle dog naps in a children's sandbox surrounded by colorful plastic toys."],
+  [308, "Permanent Redirect", "A reddish-brown Vizsla lies on a white sand beach under a wooden shade frame, with palm trees behind."],
+  [400, "Bad Request", "A black dog stands on the very peak of a house roof against a clear blue sky."],
+  [401, "Unauthorized", "A tiny cream long-haired chihuahua stands on top of a large black and tan dog lying on its back in the grass."],
+  [402, "Payment Required", "A Rottweiler looks eagerly at a strip of dried meat treat held up in front of it."],
+  [403, "Forbidden", "A fluffy white dog sits on the grass beside a sign forbidding dogs from pooping there."],
+  [404, "Not Found", "A golden retriever stands over a freshly dug patch of dirt in a green lawn."],
+  [405, "Method Not Allowed", "A small Jack Russell terrier sits inside a frying pan on a kitchen stove, next to oil, an onion and a pepper mill."],
+  [408, "Request Timeout", "A Rottweiler sleeps with its chin resting on a wooden beam under a table."],
+  [409, "Conflict", "A white dog and a golden retriever play-fight on a garden lawn, mouths open."],
+  [410, "Gone", "A dog's nose peeks out from under a striped knitted blanket."],
+  [418, "I'm a teapot", "A small black and tan Brussels griffon puppy rests a paw on a brown clay teapot."],
+  [422, "Unprocessable Entity", "A black chihuahua in the grass watches a red and black butterfly flutter near its face."],
+  [429, "Too Many Requests", "A huge crowded pack of tricolor foxhounds fills a field, with people standing behind them."],
+  [451, "Unavailable For Legal Reasons", "A black and tan dog peeks over the top of a wooden fence in front of a house."],
+  [500, "Internal Server Error", "A small dog in a red knit sweater on a leash stumbles nose-first into the grass beside a wooden post."],
+  [501, "Not Implemented", "A grey Weimaraner lies on a bed covered in shredded toilet paper, looking pleased with itself."],
+  [502, "Bad Gateway", "A brown puppy bites at a chain-link fence with its mouth wide open."],
+  [503, "Service Unavailable", "A chihuahua sprawls on its back on a couch with its legs in the air and its tongue sticking out, fast asleep."],
+  [504, "Gateway Timeout", "A Dogue de Bordeaux puppy sleeps with its head on a stack of books on a blue blanket."],
 ];
 
 const SECRET_DECK_KEY = "gunnerSecretDeck";
@@ -92,7 +111,7 @@ async function initSecretPage() {
   const countEl = document.getElementById("secret-count");
 
   const { index, position } = nextStatusIndex();
-  const [code, fallbackTitle] = STATUS_CODES[index];
+  const [code, fallbackTitle, description] = STATUS_CODES[index];
 
   let title = fallbackTitle;
   let imageUrl = `https://http.dog/${code}.jpg`;
@@ -113,7 +132,8 @@ async function initSecretPage() {
   codeEl.textContent = code;
   titleEl.textContent = title;
   img.src = imageUrl;
-  img.alt = `A dog illustrating HTTP status ${code}: ${title}`;
+  // Describe the photo, plus the caption printed under it
+  img.alt = `${description} Captioned "${code} ${title}".`;
   img.hidden = false;
   countEl.textContent = `Dog ${position + 1} of ${STATUS_CODES.length} — refresh for a new one`;
 }
