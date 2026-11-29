@@ -215,7 +215,7 @@ function renderBreeds(facts, container) {
     const item = document.createElement("li");
     item.className = "breed-card";
 
-    const name = document.createElement("h3");
+    const name = document.createElement("h2"); // page h1 -> card h2 (no skipped level)
     name.className = "breed-name";
     name.textContent = fact.breed;
 
@@ -504,7 +504,7 @@ function initNav() {
   });
 
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 700) setOpen(false);
+    if (window.innerWidth > 768) setOpen(false);
   });
 }
 
@@ -549,7 +549,12 @@ function loadNaps() {
 }
 
 function saveNaps(naps) {
-  localStorage.setItem(NAP_STORAGE_KEY, JSON.stringify(naps));
+  try {
+    localStorage.setItem(NAP_STORAGE_KEY, JSON.stringify(naps));
+  } catch (err) {
+    // Storage blocked or full: naps still show this visit, they just won't be saved
+    console.warn("Couldn't save naps:", err);
+  }
 }
 
 function formatTime(value) {

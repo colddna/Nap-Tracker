@@ -162,7 +162,7 @@ a {
   transform: translateY(-7px) rotate(-45deg);
 }
 
-@media (max-width: 700px) {
+@media (max-width: 768px) {
   .nav-toggle {
     display: flex;
   }
