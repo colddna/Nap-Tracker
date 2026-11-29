@@ -910,10 +910,7 @@ main {
 
 a,
 button,
-.card-panel,
-.nap-card,
-.breed-card,
-.fact-list li {
+.nap-card {
   transition: all 0.2s ease;
 }
 
@@ -935,16 +932,10 @@ button,
   box-shadow: none;
 }
 
-/* Cards highlight on hover */
-.card-panel:hover,
-.nap-card:hover,
-.breed-card:hover {
+/* Nap cards highlight on hover (other cards and panels stay still) */
+.nap-card:hover {
   background: var(--coal-3);
   border-color: var(--amber);
-  box-shadow: 0 0 0 1px var(--amber), 0 4px 16px rgba(232, 163, 61, 0.15);
-}
-
-.fact-list li:hover {
   box-shadow: 0 0 0 1px var(--amber), 0 4px 16px rgba(232, 163, 61, 0.15);
 }
 
