@@ -18,6 +18,12 @@
   --radius: 10px;
   --max-width: 1080px;
   --font: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+
+  /* Type scale: the only four text styles on the site */
+  --text-title: 24px;    --weight-title: 700;    /* page titles */
+  --text-heading: 18px;  --weight-heading: 600;  /* headings */
+  --text-body: 12px;     --weight-body: 400;     /* body text */
+  --text-caption: 10px;  --weight-caption: 300;  /* captions, labels, footer */
 }
 
 *,
@@ -36,6 +42,8 @@ body {
   background: var(--coal);
   color: var(--text);
   font-family: var(--font);
+  font-size: var(--text-body);
+  font-weight: var(--weight-body);
   line-height: 1.6;
   min-height: 100vh;
   display: flex;
@@ -57,8 +65,9 @@ h3 {
   margin-top: 0;
 }
 
-h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
-h2 { font-size: 1.5rem; color: var(--amber); }
+h1 { font-size: var(--text-title); font-weight: var(--weight-title); }
+h2 { font-size: var(--text-heading); font-weight: var(--weight-heading); color: var(--amber); }
+h3 { font-size: var(--text-heading); font-weight: var(--weight-heading); }
 
 a {
   color: var(--amber);
@@ -85,8 +94,8 @@ a {
 }
 
 .brand {
-  font-weight: 700;
-  font-size: 1.2rem;
+  font-size: var(--text-heading);
+  font-weight: var(--weight-heading);
   color: var(--amber);
   text-decoration: none;
 }
@@ -105,7 +114,7 @@ a {
   border-radius: var(--radius);
   color: var(--text);
   text-decoration: none;
-  font-weight: 500;
+  font-weight: var(--weight-body);
   transition: background 0.2s, color 0.2s;
 }
 
@@ -190,7 +199,7 @@ a {
   border-radius: var(--radius);
   padding: 0.7rem 1.4rem;
   font: inherit;
-  font-weight: 600;
+  font-weight: var(--weight-body);
   text-decoration: none;
   cursor: pointer;
   transition: background 0.2s, border-color 0.2s, transform 0.1s;
@@ -210,7 +219,8 @@ a {
   color: var(--text-muted);
   border-color: var(--border);
   padding: 0.45rem 1rem;
-  font-size: 0.9rem;
+  font-size: var(--text-body);
+  font-weight: var(--weight-body);
 }
 
 .btn-ghost:hover {
@@ -257,7 +267,8 @@ a {
 .eyebrow {
   text-transform: uppercase;
   letter-spacing: 0.15em;
-  font-size: 0.85rem;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-caption);
   color: var(--moss);
   margin: 0 0 0.5rem;
 }
@@ -267,7 +278,8 @@ a {
 }
 
 .typing-line {
-  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+  font-size: var(--text-heading);
+  font-weight: var(--weight-heading);
   color: var(--text-muted);
   min-height: 3.5em;
   max-width: 640px;
@@ -276,7 +288,6 @@ a {
 
 .cursor {
   color: var(--amber);
-  font-weight: 700;
   animation: blink 0.8s step-end infinite;
 }
 
@@ -292,7 +303,8 @@ a {
 }
 
 .bio-avatar {
-  font-size: 4rem;
+  font-size: var(--text-title);
+  font-weight: var(--weight-title);
   width: 110px;
   height: 110px;
   display: grid;
@@ -325,14 +337,15 @@ a {
 }
 
 .fact-label {
-  font-size: 0.75rem;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-caption);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--text-muted);
 }
 
 .fact-value {
-  font-weight: 600;
+  font-weight: var(--weight-body);
 }
 
 @media (max-width: 560px) {
@@ -364,14 +377,14 @@ a {
 }
 
 label {
-  font-weight: 600;
+  font-weight: var(--weight-body);
   margin-bottom: 0.35rem;
 }
 
 .optional {
-  font-weight: 400;
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-caption);
 }
 
 input,
@@ -413,7 +426,8 @@ textarea.valid {
 .field-error,
 .form-error {
   color: var(--error);
-  font-size: 0.875rem;
+  font-size: var(--text-body);
+  font-weight: var(--weight-body);
   margin: 0.35rem 0 0;
   min-height: 1.2em;
 }
@@ -424,7 +438,7 @@ textarea.valid {
 
 .form-success {
   color: var(--success);
-  font-weight: 600;
+  font-weight: var(--weight-body);
   margin: 1rem 0 0;
   min-height: 1.2em;
 }
@@ -452,7 +466,8 @@ textarea.valid {
 
 .filter-btn {
   font: inherit;
-  font-size: 0.9rem;
+  font-size: var(--text-body);
+  font-weight: var(--weight-body);
   color: var(--text);
   background: var(--coal-2);
   border: 1px solid var(--border);
@@ -471,7 +486,7 @@ textarea.valid {
   background: var(--amber);
   border-color: var(--amber);
   color: var(--coal);
-  font-weight: 600;
+  font-weight: var(--weight-body);
 }
 
 .nap-grid {
@@ -496,15 +511,16 @@ textarea.valid {
 }
 
 .nap-card .nap-time {
-  font-size: 1.6rem;
-  font-weight: 700;
+  font-size: var(--text-heading);
+  font-weight: var(--weight-heading);
   color: var(--amber-light);
   margin: 0 0 0.25rem;
 }
 
 .nap-card .nap-location {
   display: inline-block;
-  font-size: 0.8rem;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-caption);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   background: var(--coal-3);
@@ -516,7 +532,8 @@ textarea.valid {
 
 .nap-card .nap-notes {
   color: var(--text-muted);
-  font-size: 0.95rem;
+  font-size: var(--text-body);
+  font-weight: var(--weight-body);
   margin: 0;
 }
 
@@ -527,7 +544,8 @@ textarea.valid {
   background: transparent;
   border: none;
   color: var(--text-muted);
-  font-size: 1.2rem;
+  font-size: var(--text-heading);
+  font-weight: var(--weight-heading);
   line-height: 1;
   cursor: pointer;
   padding: 0.25rem 0.4rem;
@@ -559,7 +577,8 @@ textarea.valid {
 }
 
 .breed-card .breed-name {
-  font-size: 1.3rem;
+  font-size: var(--text-heading);
+  font-weight: var(--weight-heading);
   color: var(--amber-light);
   margin: 0 0 0.75rem;
 }
@@ -572,7 +591,8 @@ textarea.valid {
 }
 
 .breed-details dt {
-  font-size: 0.8rem;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-caption);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--moss);
@@ -644,13 +664,15 @@ textarea.valid {
 }
 
 .secret-code {
-  font-size: clamp(3.5rem, 12vw, 6rem);
+  font-size: var(--text-title);
+  font-weight: var(--weight-title);
   color: var(--amber);
   margin-bottom: 0.25rem;
 }
 
 .secret-title {
-  font-size: 1.4rem;
+  font-size: var(--text-heading);
+  font-weight: var(--weight-heading);
   color: var(--text);
   margin: 0 0 1.5rem;
 }
@@ -667,7 +689,8 @@ textarea.valid {
 
 .secret-count {
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-caption);
   margin: 0 0 1.5rem;
 }
 
@@ -751,7 +774,8 @@ main {
 
 .treat-msg {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: var(--text-body);
+  font-weight: var(--weight-body);
   color: var(--text-muted);
   min-height: 1.4em;
   text-align: center;
@@ -759,7 +783,8 @@ main {
 
 .treat-count {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-caption);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--text-muted);
@@ -767,7 +792,8 @@ main {
 
 .treat-count strong {
   color: var(--amber-light);
-  font-size: 1rem;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-caption);
 }
 
 .treat {
@@ -866,7 +892,8 @@ main {
   padding: 1.5rem;
   border-top: 1px solid var(--border);
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-caption);
 }
 
 .site-footer p {
@@ -875,7 +902,8 @@ main {
 
 .site-footer .data-credit {
   margin-top: 0.4rem;
-  font-size: 0.8rem;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-caption);
 }
 
 @media (prefers-reduced-motion: reduce) {
