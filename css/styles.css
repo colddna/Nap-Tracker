@@ -348,26 +348,12 @@ a {
   font-weight: var(--weight-body);
 }
 
-@media (max-width: 560px) {
-  .bio-grid {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    text-align: center;
-  }
-}
-
 /* ---------- Forms ---------- */
 
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
-}
-
-@media (max-width: 560px) {
-  .form-row {
-    grid-template-columns: 1fr;
-  }
 }
 
 .form-group {
@@ -937,6 +923,67 @@ button,
   background: var(--coal-3);
   border-color: var(--amber);
   box-shadow: 0 0 0 1px var(--amber), 0 4px 16px rgba(232, 163, 61, 0.15);
+}
+
+/* ---------- Tablets and phones (768px and narrower) ---------- */
+
+@media (max-width: 768px) {
+  /* Stack every multi-column layout into a single column */
+  .bio-grid,
+  .form-row,
+  .fact-list,
+  .nap-grid,
+  .breed-list,
+  .centered-page .breed-list,
+  .breed-details {
+    grid-template-columns: 1fr;
+  }
+
+  .bio-grid {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .page-intro.with-treat {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* No text smaller than 16px (captions were 12px) */
+  :root {
+    --text-caption: 16px;
+  }
+
+  /* Buttons at least 44px tall, so they're easy to tap */
+  button,
+  .btn {
+    min-height: 44px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-toggle {
+    width: 44px;
+    height: 44px;
+  }
+
+  .nap-card .delete-nap {
+    min-width: 44px;
+    top: 0;
+    right: 0;
+  }
+
+  /* Footer paw links get a 44px tap area too */
+  .secret-paw {
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
