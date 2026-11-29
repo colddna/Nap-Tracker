@@ -21,9 +21,9 @@
 
   /* Type scale: the only four text styles on the site */
   --text-title: 24px;    --weight-title: 700;    /* page titles */
-  --text-heading: 18px;  --weight-heading: 600;  /* headings */
-  --text-body: 12px;     --weight-body: 400;     /* body text */
-  --text-caption: 10px;  --weight-caption: 300;  /* captions, labels, footer */
+  --text-heading: 20px;  --weight-heading: 600;  /* headings */
+  --text-body: 16px;   --weight-body: 400;     /* body text */
+  --text-caption: 12px;  --weight-caption: 300;  /* captions, labels, footer */
 }
 
 *,
