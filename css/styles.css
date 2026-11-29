@@ -539,6 +539,138 @@ textarea.valid {
   background: var(--coal-3);
 }
 
+/* ---------- Breed info page ---------- */
+
+.breed-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.breed-card {
+  background: var(--coal-2);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--amber);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.breed-card .breed-name {
+  font-size: 1.3rem;
+  color: var(--amber-light);
+  margin: 0 0 0.75rem;
+}
+
+.breed-details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1rem;
+  margin: 0;
+}
+
+.breed-details dt {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--moss);
+  padding-top: 0.15rem;
+}
+
+.breed-details dd {
+  margin: 0;
+}
+
+/* Breed info page: center everything */
+.centered-page {
+  text-align: center;
+}
+
+.centered-page .breed-list {
+  grid-template-columns: minmax(0, 480px);
+  justify-content: center;
+}
+
+.centered-page .breed-details {
+  grid-template-columns: 1fr;
+  gap: 0.15rem;
+}
+
+.centered-page .breed-details dd {
+  margin-bottom: 0.75rem;
+}
+
+.centered-page .breed-details dd:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Footer paw links to the secret page ---------- */
+
+.footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.secret-paw {
+  display: inline-flex;
+  color: var(--text-muted);
+  opacity: 0.6;
+  border-radius: 6px;
+  padding: 0.2rem;
+  transition: color 0.2s, opacity 0.2s, transform 0.2s;
+}
+
+.secret-paw svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: currentColor;
+}
+
+.secret-paw:hover,
+.secret-paw:focus-visible {
+  color: var(--amber);
+  opacity: 1;
+  transform: rotate(-12deg) scale(1.15);
+}
+
+/* ---------- Secret page ---------- */
+
+.secret-page {
+  text-align: center;
+}
+
+.secret-code {
+  font-size: clamp(3.5rem, 12vw, 6rem);
+  color: var(--amber);
+  margin-bottom: 0.25rem;
+}
+
+.secret-title {
+  font-size: 1.4rem;
+  color: var(--text);
+  margin: 0 0 1.5rem;
+}
+
+.secret-dog {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  margin: 0 auto 1.25rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.secret-count {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin: 0 0 1.5rem;
+}
+
 .empty-state {
   color: var(--text-muted);
   text-align: center;
@@ -739,6 +871,11 @@ main {
 
 .site-footer p {
   margin: 0;
+}
+
+.site-footer .data-credit {
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

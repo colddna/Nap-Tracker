@@ -9,7 +9,186 @@ document.addEventListener("DOMContentLoaded", () => {
   initTyping();
   initNapTracker();
   initContactForm();
+  fetchChihuahua();
+  initSecretPage();
 });
+
+/* ---------- Secret page: a new HTTP status dog on every refresh ---------- */
+
+// Each refresh shows a random code from this list (no repeats until all 30 show).
+// Titles are kept here too: http.dog sends no CORS header, so browsers may
+// block fetch() from reading its JSON — the page still works if that happens.
+const STATUS_CODES = [
+  [100, "Continue"], [101, "Switching Protocols"],
+  [200, "OK"], [201, "Created"], [202, "Accepted"], [204, "No Content"],
+  [206, "Partial Content"],
+  [301, "Moved Permanently"], [302, "Found"], [304, "Not Modified"],
+  [307, "Temporary Redirect"], [308, "Permanent Redirect"],
+  [400, "Bad Request"], [401, "Unauthorized"], [402, "Payment Required"],
+  [403, "Forbidden"], [404, "Not Found"], [405, "Method Not Allowed"],
+  [408, "Request Timeout"], [409, "Conflict"], [410, "Gone"],
+  [418, "I'm a teapot"], [422, "Unprocessable Entity"],
+  [429, "Too Many Requests"], [451, "Unavailable For Legal Reasons"],
+  [500, "Internal Server Error"], [501, "Not Implemented"],
+  [502, "Bad Gateway"], [503, "Service Unavailable"], [504, "Gateway Timeout"],
+];
+
+const SECRET_DECK_KEY = "gunnerSecretDeck";
+
+// Shuffle a copy of an array (Fisher–Yates)
+function shuffled(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+// Deal codes in a random order, like a shuffled deck: every code shows once
+// before any repeats, then the deck is reshuffled. Returns { index, position }.
+function nextStatusIndex() {
+  const allIndexes = STATUS_CODES.map((_, i) => i);
+  let deck = null;
+
+  try {
+    deck = JSON.parse(localStorage.getItem(SECRET_DECK_KEY));
+  } catch {
+    /* storage unavailable or corrupt */
+  }
+
+  const valid =
+    deck &&
+    Array.isArray(deck.order) &&
+    deck.order.length === STATUS_CODES.length &&
+    Number.isInteger(deck.pos);
+
+  if (!valid) {
+    deck = { order: shuffled(allIndexes), pos: 0 };
+  } else {
+    deck.pos += 1;
+    if (deck.pos >= deck.order.length) {
+      // Deck finished: reshuffle, avoiding a repeat of the last code shown
+      const last = deck.order[deck.order.length - 1];
+      let order = shuffled(allIndexes);
+      if (order[0] === last) order.push(order.shift());
+      deck = { order, pos: 0 };
+    }
+  }
+
+  try {
+    localStorage.setItem(SECRET_DECK_KEY, JSON.stringify(deck));
+  } catch {
+    /* storage unavailable — each visit just picks a random code */
+  }
+  return { index: deck.order[deck.pos], position: deck.pos };
+}
+
+async function initSecretPage() {
+  const codeEl = document.getElementById("secret-code");
+  if (!codeEl) return; // only the secret page has this
+  const titleEl = document.getElementById("secret-title");
+  const img = document.getElementById("secret-dog");
+  const countEl = document.getElementById("secret-count");
+
+  const { index, position } = nextStatusIndex();
+  const [code, fallbackTitle] = STATUS_CODES[index];
+
+  let title = fallbackTitle;
+  let imageUrl = `https://http.dog/${code}.jpg`;
+
+  try {
+    const response = await fetch(`https://http.dog/${code}.json`);
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status} ${response.statusText}`);
+    }
+    const data = await response.json();
+    console.log("http.dog response:", data);
+    title = data.title || title;
+    imageUrl = data.image?.jpg || imageUrl;
+  } catch (err) {
+    console.warn("http.dog fetch blocked or failed, using built-in data:", err);
+  }
+
+  codeEl.textContent = code;
+  titleEl.textContent = title;
+  img.src = imageUrl;
+  img.alt = `A dog illustrating HTTP status ${code}: ${title}`;
+  img.hidden = false;
+  countEl.textContent = `Dog ${position + 1} of ${STATUS_CODES.length} — refresh for a new one`;
+}
+
+/* ---------- Dog API: fetch Chihuahua breed info ---------- */
+
+// Dog API v2 (https://dogapi.dog/docs/api-v2) — allows browser requests (CORS)
+const CHIHUAHUA_URL =
+  "https://dogapi.dog/api/v2/breeds/092dae18-86f4-4b41-a3f8-f57fab2f6f2c";
+
+async function fetchChihuahua() {
+  const container = document.getElementById("breed-list");
+  if (!container) return; // only the breed info page shows this data
+  const status = document.getElementById("breed-status");
+
+  try {
+    const response = await fetch(CHIHUAHUA_URL);
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status} ${response.statusText}`);
+    }
+    const data = await response.json();
+    console.log("Chihuahua API response:", data);
+
+    // The API returns one breed object, so wrap it in an array to use .map()
+    const Facts = [data.data].map(({ attributes }) => ({
+      breed: attributes.name,
+      temperament: attributes.traits.temperament,
+      origin: attributes.origin.country,
+      lifespan: `${attributes.life.min}–${attributes.life.max} years`,
+      size: `${attributes.male_weight.min}–${attributes.male_weight.max} kg`,
+    }));
+    console.log("Facts:", Facts);
+
+    renderBreeds(Facts, container);
+    if (status) status.hidden = true;
+  } catch (err) {
+    console.error("Chihuahua API request failed:", err);
+    if (status) status.textContent = "Sorry, the breed info couldn't be loaded.";
+  }
+}
+
+// Render each breed as a list item showing its temperament, origin, lifespan and size
+function renderBreeds(facts, container) {
+  container.innerHTML = "";
+
+  facts.forEach((fact) => {
+    const item = document.createElement("li");
+    item.className = "breed-card";
+
+    const name = document.createElement("h3");
+    name.className = "breed-name";
+    name.textContent = fact.breed;
+
+    const details = document.createElement("dl");
+    details.className = "breed-details";
+
+    const rows = [
+      ["Temperament", fact.temperament.join(", ")],
+      ["Origin", fact.origin],
+      ["Lifespan", fact.lifespan],
+      ["Size", fact.size],
+    ];
+
+    rows.forEach(([label, value]) => {
+      const term = document.createElement("dt");
+      term.textContent = label;
+      const desc = document.createElement("dd");
+      desc.textContent = value;
+      details.append(term, desc);
+    });
+
+    item.append(name, details);
+    container.append(item);
+  });
+}
 
 const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
