@@ -103,12 +103,40 @@ function nextStatusIndex() {
   return { index: deck.order[deck.pos], position: deck.pos };
 }
 
+/* ---------- API helpers: shared error handling ---------- */
+
+const API_ERROR_MESSAGE = "Something went wrong, come back later or refresh.";
+
+// Fetch JSON, treating bad statuses and slow responses (10s) as errors
+async function fetchJSON(url, timeoutMs = 10000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(url, { signal: controller.signal });
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status} ${response.statusText}`);
+    }
+    return await response.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// Show the friendly error message in a status element
+function showApiError(el) {
+  if (!el) return;
+  el.textContent = API_ERROR_MESSAGE;
+  el.classList.add("api-error");
+  el.hidden = false;
+}
+
 async function initSecretPage() {
   const codeEl = document.getElementById("secret-code");
   if (!codeEl) return; // only the secret page has this
   const titleEl = document.getElementById("secret-title");
   const img = document.getElementById("secret-dog");
   const countEl = document.getElementById("secret-count");
+  const errorEl = document.getElementById("secret-error");
 
   const { index, position } = nextStatusIndex();
   const [code, fallbackTitle, description] = STATUS_CODES[index];
@@ -116,12 +144,10 @@ async function initSecretPage() {
   let title = fallbackTitle;
   let imageUrl = `https://http.dog/${code}.jpg`;
 
+  // http.dog blocks browser reads (no CORS header), so a failure here is
+  // expected and quietly falls back to the built-in data
   try {
-    const response = await fetch(`https://http.dog/${code}.json`);
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status} ${response.statusText}`);
-    }
-    const data = await response.json();
+    const data = await fetchJSON(`https://http.dog/${code}.json`);
     console.log("http.dog response:", data);
     title = data.title || title;
     imageUrl = data.image?.jpg || imageUrl;
@@ -131,6 +157,13 @@ async function initSecretPage() {
 
   codeEl.textContent = code;
   titleEl.textContent = title;
+
+  // The photo is what visitors came for — if it can't load, say so
+  img.addEventListener("error", () => {
+    console.error("http.dog image failed to load:", imageUrl);
+    img.hidden = true;
+    showApiError(errorEl);
+  });
   img.src = imageUrl;
   // Describe the photo, plus the caption printed under it
   img.alt = `${description} Captioned "${code} ${title}".`;
@@ -150,12 +183,11 @@ async function fetchChihuahua() {
   const status = document.getElementById("breed-status");
 
   try {
-    const response = await fetch(CHIHUAHUA_URL);
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status} ${response.statusText}`);
-    }
-    const data = await response.json();
+    const data = await fetchJSON(CHIHUAHUA_URL);
     console.log("Chihuahua API response:", data);
+    if (!data?.data?.attributes) {
+      throw new Error("Unexpected response shape from Dog API");
+    }
 
     // The API returns one breed object, so wrap it in an array to use .map()
     const Facts = [data.data].map(({ attributes }) => ({
@@ -171,7 +203,7 @@ async function fetchChihuahua() {
     if (status) status.hidden = true;
   } catch (err) {
     console.error("Chihuahua API request failed:", err);
-    if (status) status.textContent = "Sorry, the breed info couldn't be loaded.";
+    showApiError(status);
   }
 }
 

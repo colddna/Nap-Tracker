@@ -688,6 +688,17 @@ textarea.valid {
   border-radius: var(--radius);
 }
 
+/* Friendly message when an API feature fails */
+.api-error {
+  color: var(--error);
+  border-color: var(--error);
+}
+
+.secret-page .api-error {
+  margin: 0 auto 16px;
+  max-width: 520px;
+}
+
 [hidden] {
   display: none !important;
 }
