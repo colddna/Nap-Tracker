@@ -115,7 +115,7 @@ a {
   color: var(--text);
   text-decoration: none;
   font-weight: var(--weight-body);
-  transition: background 0.2s, color 0.2s;
+  transition: all 0.2s ease;
 }
 
 .nav-links a:hover,
@@ -202,7 +202,7 @@ a {
   font-weight: var(--weight-body);
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, transform 0.1s;
+  transition: all 0.2s ease;
 }
 
 .btn:hover {
@@ -474,7 +474,7 @@ textarea.valid {
   border-radius: 999px;
   padding: 8px 16px;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  transition: all 0.2s ease;
 }
 
 .filter-btn:hover {
@@ -641,7 +641,7 @@ textarea.valid {
   opacity: 0.6;
   border-radius: 6px;
   padding: 0;
-  transition: color 0.2s, opacity 0.2s, transform 0.2s;
+  transition: all 0.2s ease;
 }
 
 .secret-paw svg {
@@ -802,7 +802,7 @@ main {
   padding: 16px 8px;
   cursor: pointer;
   border-radius: var(--radius);
-  transition: transform 0.15s;
+  transition: all 0.2s ease;
 }
 
 .treat:hover {
@@ -904,6 +904,48 @@ main {
   margin-top: 8px;
   font-size: var(--text-caption);
   font-weight: var(--weight-caption);
+}
+
+/* ---------- Interactive states: links, buttons, cards ---------- */
+
+a,
+button,
+.card-panel,
+.nap-card,
+.breed-card,
+.fact-list li {
+  transition: all 0.2s ease;
+}
+
+/* Buttons raise on hover */
+.btn:hover,
+.filter-btn:hover,
+.nav-toggle:hover,
+.nap-card .delete-nap:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* ...and press back down when clicked */
+.btn:active,
+.filter-btn:active,
+.nav-toggle:active,
+.nap-card .delete-nap:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+/* Cards highlight on hover */
+.card-panel:hover,
+.nap-card:hover,
+.breed-card:hover {
+  background: var(--coal-3);
+  border-color: var(--amber);
+  box-shadow: 0 0 0 1px var(--amber), 0 4px 16px rgba(232, 163, 61, 0.15);
+}
+
+.fact-list li:hover {
+  box-shadow: 0 0 0 1px var(--amber), 0 4px 16px rgba(232, 163, 61, 0.15);
 }
 
 @media (prefers-reduced-motion: reduce) {
