@@ -153,13 +153,13 @@ a {
 }
 
 .nav-toggle[aria-expanded="true"] .bar:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
+  transform: translateY(10px) rotate(45deg);
 }
 .nav-toggle[aria-expanded="true"] .bar:nth-child(2) {
   opacity: 0;
 }
 .nav-toggle[aria-expanded="true"] .bar:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
+  transform: translateY(-10px) rotate(-45deg);
 }
 
 @media (max-width: 768px) {
@@ -703,6 +703,19 @@ textarea.valid {
   display: none !important;
 }
 
+/* Hidden on screen but still read by screen readers */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ---------- Page transition: paw-print trail ---------- */
 
 main {
@@ -806,7 +819,7 @@ main {
   transform: rotate(-8deg) scale(1.08);
 }
 
-.treat:disabled {
+.treat[aria-disabled="true"] {
   cursor: default;
 }
 

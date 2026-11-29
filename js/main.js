@@ -76,11 +76,16 @@ function nextStatusIndex() {
     /* storage unavailable or corrupt */
   }
 
+  // Only trust a saved deck that's fully intact: right length, every entry a
+  // real index into STATUS_CODES, and a position inside the deck
   const valid =
     deck &&
     Array.isArray(deck.order) &&
     deck.order.length === STATUS_CODES.length &&
-    Number.isInteger(deck.pos);
+    deck.order.every((i) => Number.isInteger(i) && i >= 0 && i < STATUS_CODES.length) &&
+    Number.isInteger(deck.pos) &&
+    deck.pos >= 0 &&
+    deck.pos < deck.order.length;
 
   if (!valid) {
     deck = { order: shuffled(allIndexes), pos: 0 };
@@ -95,12 +100,13 @@ function nextStatusIndex() {
     }
   }
 
+  let saved = true;
   try {
     localStorage.setItem(SECRET_DECK_KEY, JSON.stringify(deck));
   } catch {
-    /* storage unavailable — each visit just picks a random code */
+    saved = false; // storage unavailable — each visit just picks a random code
   }
-  return { index: deck.order[deck.pos], position: deck.pos };
+  return { index: deck.order[deck.pos], position: deck.pos, saved };
 }
 
 /* ---------- API helpers: shared error handling ---------- */
@@ -138,7 +144,7 @@ async function initSecretPage() {
   const countEl = document.getElementById("secret-count");
   const errorEl = document.getElementById("secret-error");
 
-  const { index, position } = nextStatusIndex();
+  const { index, position, saved } = nextStatusIndex();
   const [code, fallbackTitle, description] = STATUS_CODES[index];
 
   let title = fallbackTitle;
@@ -168,7 +174,10 @@ async function initSecretPage() {
   // Describe the photo, plus the caption printed under it
   img.alt = `${description} Captioned "${code} ${title}".`;
   img.hidden = false;
-  countEl.textContent = `Dog ${position + 1} of ${STATUS_CODES.length} — refresh for a new one`;
+  // Without storage the deck can't be tracked, so don't show a count that never moves
+  countEl.textContent = saved
+    ? `Dog ${position + 1} of ${STATUS_CODES.length} — refresh for a new one`
+    : "Refresh for a new dog";
 }
 
 /* ---------- Dog API: fetch Chihuahua breed info ---------- */
@@ -195,7 +204,8 @@ async function fetchChihuahua() {
       temperament: attributes.traits.temperament,
       origin: attributes.origin.country,
       lifespan: `${attributes.life.min}–${attributes.life.max} years`,
-      size: `${attributes.male_weight.min}–${attributes.male_weight.max} kg`,
+      // Size as a weight range covering both males and females
+      size: weightRange(attributes.male_weight, attributes.female_weight),
     }));
     console.log("Facts:", Facts);
 
@@ -205,6 +215,17 @@ async function fetchChihuahua() {
     console.error("Chihuahua API request failed:", err);
     showApiError(status);
   }
+}
+
+// Combine male and female weight ranges into one "min–max kg" string
+function weightRange(male, female) {
+  const ranges = [male, female].filter(
+    (r) => r && Number.isFinite(r.min) && Number.isFinite(r.max)
+  );
+  if (!ranges.length) return "Unknown";
+  const min = Math.min(...ranges.map((r) => r.min));
+  const max = Math.max(...ranges.map((r) => r.max));
+  return `${min}–${max} kg`;
 }
 
 // Render each breed as a list item showing its temperament, origin, lifespan and size
@@ -226,7 +247,7 @@ function renderBreeds(facts, container) {
       ["Temperament", fact.temperament.join(", ")],
       ["Origin", fact.origin],
       ["Lifespan", fact.lifespan],
-      ["Size", fact.size],
+      ["Weight", fact.size],
     ];
 
     rows.forEach(([label, value]) => {
@@ -293,8 +314,10 @@ function initPageTransitions() {
       return;
     }
 
-    // Already on this page — no need to go anywhere
     if (url.pathname === window.location.pathname) {
+      // Same page with a #section or ?query: let the browser scroll/navigate
+      if (url.hash || url.search !== window.location.search) return;
+      // Exactly this page — no need to go anywhere
       e.preventDefault();
       return;
     }
@@ -402,8 +425,9 @@ function initTreats() {
     const msg = treat.parentElement.querySelector(".treat-msg");
 
     treat.addEventListener("click", () => {
-      if (treat.disabled) return;
-      treat.disabled = true;
+      // aria-disabled (not .disabled) keeps keyboard focus on the button
+      if (treat.getAttribute("aria-disabled") === "true") return;
+      treat.setAttribute("aria-disabled", "true");
 
       const eaten = getTreatCount() + 1;
       setTreatCount(eaten);
@@ -428,7 +452,7 @@ function initTreats() {
       setTimeout(() => {
         treat.classList.remove("eaten");
         treat.classList.add("respawn");
-        treat.disabled = false;
+        treat.removeAttribute("aria-disabled");
         setTimeout(() => treat.classList.remove("respawn"), 400);
       }, 2500);
     });
@@ -540,22 +564,37 @@ function initTyping() {
 
 const NAP_STORAGE_KEY = "gunnerNaps";
 
+// A saved nap must have a "HH:MM" time and a location, or it's skipped
+const isValidNap = (nap) =>
+  nap &&
+  typeof nap === "object" &&
+  typeof nap.time === "string" &&
+  /^\d{2}:\d{2}$/.test(nap.time) &&
+  typeof nap.location === "string";
+
 function loadNaps() {
   try {
-    return JSON.parse(localStorage.getItem(NAP_STORAGE_KEY)) || [];
+    const saved = JSON.parse(localStorage.getItem(NAP_STORAGE_KEY));
+    // Anything that isn't a list (old or corrupted data) starts fresh
+    return Array.isArray(saved) ? saved.filter(isValidNap) : [];
   } catch {
     return [];
   }
 }
 
+// Returns true if the naps were saved, false if storage is blocked or full
 function saveNaps(naps) {
   try {
     localStorage.setItem(NAP_STORAGE_KEY, JSON.stringify(naps));
+    return true;
   } catch (err) {
-    // Storage blocked or full: naps still show this visit, they just won't be saved
     console.warn("Couldn't save naps:", err);
+    return false;
   }
 }
+
+const SAVE_FAILED_MESSAGE =
+  "Couldn't save your naps — changes will be lost when you leave this page.";
 
 function formatTime(value) {
   const [h, m] = value.split(":").map(Number);
@@ -576,9 +615,20 @@ function initNapTracker() {
   const emptyState = document.getElementById("empty-state");
   const filterBar = document.getElementById("filter-bar");
   const clearBtn = document.getElementById("clear-naps");
+  const announcer = document.getElementById("nap-announce");
 
   let naps = loadNaps();
   let activeFilter = "all";
+
+  // Save, and warn the user if the browser wouldn't let us
+  const persist = () => {
+    if (!saveNaps(naps)) errorEl.textContent = SAVE_FAILED_MESSAGE;
+  };
+
+  // Short screen-reader update, instead of re-reading every card
+  const announce = (message) => {
+    if (announcer) announcer.textContent = message;
+  };
 
   const render = () => {
     grid.innerHTML = "";
@@ -607,8 +657,9 @@ function initNapTracker() {
       del.textContent = "×";
       del.addEventListener("click", () => {
         naps = naps.filter((n) => n.id !== nap.id);
-        saveNaps(naps);
+        persist();
         render();
+        announce(`Deleted the ${formatTime(nap.time)} nap.`);
       });
 
       card.append(del, time, location);
@@ -652,10 +703,11 @@ function initNapTracker() {
 
     // Keep cards ordered by time of day
     naps.sort((a, b) => a.time.localeCompare(b.time));
-    saveNaps(naps);
+    persist();
 
     form.reset();
     render();
+    announce(`Nap added. ${naps.length} ${naps.length === 1 ? "nap" : "naps"} logged.`);
     timeInput.focus();
   });
 
@@ -674,13 +726,16 @@ function initNapTracker() {
       b.setAttribute("aria-pressed", String(isActive));
     });
     render();
+    const shown = grid.children.length;
+    announce(`Showing ${shown} ${shown === 1 ? "nap" : "naps"}.`);
   });
 
   clearBtn.addEventListener("click", () => {
     if (confirm("Clear every logged nap?")) {
       naps = [];
-      saveNaps(naps);
+      persist();
       render();
+      announce("All naps cleared.");
     }
   });
 

@@ -75,16 +75,17 @@
       </div>
 
       <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter naps by location">
-        <button type="button" class="filter-btn active" data-filter="all">All</button>
-        <button type="button" class="filter-btn" data-filter="Couch">Couch</button>
-        <button type="button" class="filter-btn" data-filter="Bed">Bed</button>
-        <button type="button" class="filter-btn" data-filter="Sunbeam">Sunbeam</button>
-        <button type="button" class="filter-btn" data-filter="Blanket Pile">Blanket Pile</button>
-        <button type="button" class="filter-btn" data-filter="Lap">Lap</button>
-        <button type="button" class="filter-btn" data-filter="Other">Other</button>
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-filter="Couch" aria-pressed="false">Couch</button>
+        <button type="button" class="filter-btn" data-filter="Bed" aria-pressed="false">Bed</button>
+        <button type="button" class="filter-btn" data-filter="Sunbeam" aria-pressed="false">Sunbeam</button>
+        <button type="button" class="filter-btn" data-filter="Blanket Pile" aria-pressed="false">Blanket Pile</button>
+        <button type="button" class="filter-btn" data-filter="Lap" aria-pressed="false">Lap</button>
+        <button type="button" class="filter-btn" data-filter="Other" aria-pressed="false">Other</button>
       </div>
 
-      <div class="nap-grid" id="nap-grid" aria-live="polite"></div>
+      <div class="nap-grid" id="nap-grid"></div>
+      <p class="visually-hidden" id="nap-announce" role="status"></p>
       <p class="empty-state" id="empty-state">No naps logged here yet. Gunner must be awake… for now.</p>
     </section>
   </main>
